@@ -42,6 +42,12 @@ export async function connectDB() {
     return conn;
   } catch (error) {
     console.error(`[MongoDB] ❌ Connection error: ${error.message}`);
+    if (error.message.includes('whitelist') || error.message.includes('Could not connect to any servers')) {
+      console.error('\n👉 [Atlas IP Whitelist Tip]: Your current network IP is not whitelisted in MongoDB Atlas.');
+      console.error('   1. Open cloud.mongodb.com -> Network Access (left menu)');
+      console.error('   2. Click "ADD IP ADDRESS" -> choose "ALLOW ACCESS FROM ANYWHERE" (0.0.0.0/0)');
+      console.error('   3. Click Confirm and wait 30 seconds, then restart the server.\n');
+    }
     throw error;
   }
 }
