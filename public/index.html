@@ -3,669 +3,896 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BMU // CGPA Studio • Relative Grading & End-Sem Planner</title>
-  <meta name="description" content="A comprehensive relative grading CGPA calculation system and AI planner for BML Munjal University (BMU) B.Tech Computer Science & Engineering students." />
-  
+  <title>BMU // CGPA Studio • Relative Grading &amp; End-Sem Planner</title>
+  <meta name="description" content="Relative grading CGPA simulator and end-semester target mark solver for BML Munjal University (BMU) B.Tech CSE students." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
   <link rel="stylesheet" href="./styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2216%22 fill=%22%23ffe600%22/><text y=%2265%22 x=%2218%22 font-family=%22monospace%22 font-size=%2260%22 font-weight=%22bold%22 fill=%22%23000%22>BM</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2214%22 fill=%22%23ffe600%22 stroke=%22%230a0a0a%22 stroke-width=%226%22/><text y=%2266%22 x=%2250%22 text-anchor=%22middle%22 font-family=%22monospace%22 font-size=%2246%22 font-weight=%22bold%22 fill=%22%230a0a0a%22>BM</text></svg>" />
 </head>
 <body>
-  <!-- Ambient background glow elements -->
-  <div class="ambient-glow"></div>
-  <div class="ambient-glow-bottom"></div>
+  <a href="#main-workspace" class="skip-link">Skip to calculator workspace</a>
 
-  <div class="app-container">
-    <!-- Top Navigation Header -->
-    <header class="top-header">
-      <div class="brand-section">
-        <div class="brand-icon">BM</div>
-        <div>
-          <div class="brand-title">
-            BMU // CGPA STUDIO
-            <span class="sub">SOET CSE</span>
+  <!-- Subtle TIDE pink radial aura behind hero -->
+  <div class="hero-aura" aria-hidden="true"></div>
+
+  <div class="container app-shell" id="top">
+    <!-- Top Neo-Brutalist Header -->
+    <header class="site-header">
+      <div class="header-inner">
+        <div class="brand-group">
+          <a href="#top" class="brand-link" aria-label="BMU CGPA Studio Home">
+            <span class="brand-emblem" aria-hidden="true">BM</span>
+            <span class="brand-text">
+              <span class="brand-name">BMU <span class="brand-slash">//</span> CGPA STUDIO</span>
+              <span class="brand-subtitle">soet b.tech cse grading lab</span>
+            </span>
+          </a>
+
+          <button
+            type="button"
+            class="btn btn-icon mobile-nav-toggle"
+            id="mobileNavToggleBtn"
+            aria-expanded="false"
+            aria-controls="headerNavMenu"
+            aria-label="Toggle navigation menu"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="nav-controls" id="headerNavMenu" aria-label="Account and workspace actions">
+          <div id="authNavContainer" class="auth-nav-group">
+            <!-- Populated cleanly via app.js -->
           </div>
-        </div>
-        <div class="badge-tag badge-yellow">
-          <span class="status-dot"></span>
-          LIVE V2.6 • RELATIVE GRADING
-        </div>
-      </div>
 
-      <div class="nav-controls">
-        <!-- Student Authentication & Cloud Sync Section -->
-        <div id="authNavContainer" style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
-          <!-- Dynamically populated: Guest vs Logged In -->
-        </div>
+          <button type="button" class="btn btn-accent btn-sm" id="openWizardBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+            <span>Guided Setup</span>
+          </button>
 
-        <button class="btn btn-primary btn-sm" id="openWizardBtn">
-          ⚡ Plan End-Sem
-        </button>
-        <button class="btn btn-accent btn-sm" id="exportPlanBtn" title="Print or Save PDF Summary">
-          🖨️ Export
-        </button>
-        <button class="btn btn-icon" id="themeToggleBtn" title="Toggle Dark/Light Mode">
-          🌓
-        </button>
+          <button type="button" class="btn btn-icon" id="exportPlanBtn" title="Print or export summary" aria-label="Print or export summary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 6 2 18 2 18 9" />
+              <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+              <rect x="6" y="14" width="12" height="8" />
+            </svg>
+          </button>
+
+          <button type="button" class="btn btn-icon" id="themeToggleBtn" title="Switch color theme" aria-label="Switch to dark theme">
+            <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display: none;">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2" />
+              <path d="M12 20v2" />
+              <path d="m4.93 4.93 1.41 1.41" />
+              <path d="m17.66 17.66 1.41 1.41" />
+              <path d="M2 12h2" />
+              <path d="M20 12h2" />
+              <path d="m6.34 17.66-1.41 1.41" />
+              <path d="m19.07 4.93-1.41 1.41" />
+            </svg>
+            <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </nav>
       </div>
     </header>
 
-    <!-- Hero Banner (Aura.build / TIDE Neo-Brutalist Style) -->
-    <section class="hero-banner">
-      <div class="hero-tag">
-        <div class="badge-tag badge-yellow">
-          ● BML MUNJAL UNIVERSITY • B.TECH CSE CURRICULUM • STATISTICAL MODERATION
-        </div>
+    <!-- TIDE Neo-Brutalist Hero Section -->
+    <section class="hero-section" aria-labelledby="heroHeading">
+      <div class="hero-tag-pill">
+        BML MUNJAL UNIVERSITY · B.TECH CSE · STATISTICAL RELATIVE GRADING
       </div>
-      <h1 class="hero-title">
-        Grade every semester.<br>
-        <span class="highlight-pink">By strategy.</span>
+
+      <h1 class="hero-heading" id="heroHeading">
+        Calculate every mark.<br />
+        <span class="hero-pink-stroke">Hit your target CGPA.</span><br />
+        By strategy.
       </h1>
-      <p class="hero-subtitle">
-        A high-performance relative grading simulator and end-sem target reverse-solver engineered for BMU students. Calibrate Gaussian bell curves, calculate exact end-sem marks needed out of 50, and formulate your strategy with our intelligent AI advisor.
+
+      <p class="hero-description">
+        Built for BMU Computer Science students. Adjust continuous internal marks, simulate normal-distribution grade curves, and solve the exact minimum score needed out of 50 in every end-sem exam.
       </p>
-      <div class="hero-meta-pipeline">
-        <span>CURRICULUM PRE-LOADED</span>
+
+      <div class="hero-pipeline" aria-hidden="true">
+        <span>&gt; COURSES</span>
         <span class="sep">/</span>
-        <span>GAUSSIAN BELL CURVE LAB</span>
+        <span>BELL CURVE LAB</span>
         <span class="sep">/</span>
-        <span>TARGET SGPA SOLVER</span>
+        <span>END-SEM SOLVER</span>
         <span class="sep">/</span>
-        <span>AI ACADEMIC COPILOT</span>
+        <span>ADVISOR</span>
       </div>
+
       <div class="hero-actions">
-        <button class="btn btn-primary" onclick="switchTab('solver')">
-          🎯 Calculate Minimum Marks Needed &darr;
+        <button type="button" class="btn btn-primary" id="heroPrimaryCta">
+          <span>Calculate Target Marks</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
         </button>
-        <button class="btn" onclick="switchTab('curve')">
-          📊 Inspect Relative Curve Lab
-        </button>
-        <button class="btn" onclick="switchTab('advisor')">
-          🤖 Open AI Advisor
+        <button type="button" class="btn btn-secondary" id="heroSecondaryCta">
+          <span>Inspect Bell Curve Lab</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14" />
+            <path d="m19 12-7 7-7-7" />
+          </svg>
         </button>
       </div>
     </section>
 
-    <!-- Top KPI Dashboard Cards -->
-    <section class="kpi-grid">
-      <!-- Card 1: Current CGPA -->
-      <div class="kpi-card highlight-yellow">
+    <!-- 4-Card Live Academic KPI Strip (Signature Yellow / Pink / Mint / Cyan Neo-Brutalist Accents) -->
+    <section class="kpi-grid" aria-label="Live academic standing summary">
+      <div class="kpi-card accent-yellow">
         <div class="kpi-header">
-          <span class="kpi-label">Current Cumulative GPA</span>
-          <span class="badge-tag badge-gray" id="kpiCompletedCreditsBadge">42 Credits</span>
+          <span class="kpi-label">Current CGPA</span>
+          <span class="meta-pill" id="kpiDegreeProgress">37% degree</span>
         </div>
         <div class="kpi-value" id="kpiCurrentCGPA">7.82</div>
-        <div class="kpi-footer">
-          <span>Completed Credits:</span>
-          <strong id="kpiCompletedCreditsText">42 / 172</strong>
-        </div>
+        <div class="kpi-footer" id="kpiCompletedCreditsText">42 / 172 credits</div>
       </div>
 
-      <!-- Card 2: Target CGPA -->
-      <div class="kpi-card highlight-pink">
+      <div class="kpi-card accent-pink">
         <div class="kpi-header">
           <span class="kpi-label">Target CGPA Goal</span>
-          <span class="badge-tag badge-pink">Target</span>
+          <span class="meta-pill meta-pink">Target</span>
         </div>
         <div class="kpi-value" id="kpiTargetCGPA">8.50</div>
-        <div class="kpi-footer">
-          <span>Goal Delta:</span>
-          <strong id="kpiDeltaCGPA">+0.68 needed</strong>
-        </div>
+        <div class="kpi-footer" id="kpiDeltaCGPA">+0.68 increase needed</div>
       </div>
 
-      <!-- Card 3: Required SGPA -->
-      <div class="kpi-card highlight-mint">
+      <div class="kpi-card accent-mint">
         <div class="kpi-header">
           <span class="kpi-label">Required Sem SGPA</span>
-          <span class="badge-tag badge-mint" id="kpiFeasibilityBadge">ACHIEVABLE</span>
+          <span class="status-badge status-warning" id="kpiFeasibilityBadge">Extreme</span>
         </div>
         <div class="kpi-value" id="kpiRequiredSGPA">9.86</div>
-        <div class="kpi-footer">
-          <span id="kpiFeasibilityDesc">Achievable with top-tier focus</span>
-        </div>
+        <div class="kpi-footer" id="kpiFeasibilityDesc">Requires top-tier marks across subjects</div>
       </div>
 
-      <!-- Card 4: Projected CGPA -->
-      <div class="kpi-card highlight-cyan">
+      <div class="kpi-card accent-cyan">
         <div class="kpi-header">
-          <span class="kpi-label">Projected Cumulative</span>
-          <span class="badge-tag badge-cyan">Live Simulation</span>
+          <span class="kpi-label">Projected CGPA</span>
+          <span class="meta-pill meta-cyan" id="kpiPercentage">84.8%</span>
         </div>
         <div class="kpi-value" id="kpiProjectedCGPA">8.48</div>
         <div class="kpi-footer">
-          <span>Estimated Sem SGPA:</span>
-          <strong id="kpiCurrentSemSGPA">9.76</strong>
-        </div>
-      </div>
-
-      <!-- Card 5: BMU Equivalent Percentage -->
-      <div class="kpi-card">
-        <div class="kpi-header">
-          <span class="kpi-label">BMU Percentage Equiv.</span>
-          <span class="badge-tag badge-gray">CGPA × 10</span>
-        </div>
-        <div class="kpi-value" id="kpiPercentage">84.8%</div>
-        <div class="kpi-footer">
-          <span>Degree Progress:</span>
-          <strong id="kpiDegreeProgress">36%</strong>
+          <span>Sem SGPA: <strong id="kpiCurrentSemSGPA">9.76</strong> · BMU × 10%</span>
         </div>
       </div>
     </section>
 
-    <!-- Global Parameters Config Bar -->
-    <section class="panel" style="padding: 1.25rem 1.5rem; margin-bottom: 1.75rem;">
-      <div class="form-row" style="margin-bottom: 0;">
-        <div>
-          <label class="input-label" for="inputCurrentCGPA">Your Current CGPA</label>
-          <input type="number" id="inputCurrentCGPA" class="input-field" step="0.01" min="0" max="10" value="7.82" />
+    <!-- Baseline Academic Parameters Control Strip -->
+    <section class="params-strip" aria-label="Baseline academic parameters">
+      <div class="params-grid">
+        <div class="field-group">
+          <label class="field-label" for="inputCurrentCGPA">Current CGPA</label>
+          <input type="number" id="inputCurrentCGPA" class="field-input" step="0.01" min="0" max="10" value="7.82" aria-describedby="errCurrentCGPA" />
+          <span class="field-error" id="errCurrentCGPA" role="alert"></span>
         </div>
-        <div>
-          <label class="input-label" for="inputCompletedCredits">Credits Earned So Far</label>
-          <input type="number" id="inputCompletedCredits" class="input-field" step="1" min="0" max="172" value="42" />
+
+        <div class="field-group">
+          <label class="field-label" for="inputCompletedCredits">Credits Completed</label>
+          <input type="number" id="inputCompletedCredits" class="field-input" step="1" min="0" max="172" value="42" aria-describedby="errCompletedCredits" />
+          <span class="field-error" id="errCompletedCredits" role="alert"></span>
         </div>
-        <div>
-          <label class="input-label" for="inputTargetCGPA">Desired Target CGPA</label>
-          <input type="number" id="inputTargetCGPA" class="input-field" step="0.01" min="0" max="10" value="8.50" />
+
+        <div class="field-group">
+          <label class="field-label" for="inputTargetCGPA">Target CGPA</label>
+          <input type="number" id="inputTargetCGPA" class="field-input" step="0.01" min="0" max="10" value="8.50" aria-describedby="errTargetCGPA" />
+          <span class="field-error" id="errTargetCGPA" role="alert"></span>
         </div>
-        <div>
-          <label class="input-label" for="selectProgramSemester">BMU CSE Semester</label>
-          <select id="selectProgramSemester" class="select-field">
-            <option value="cse-1">Semester 1 (Foundation - 20 Cr)</option>
-            <option value="cse-2">Semester 2 (Foundation - 20 Cr)</option>
-            <option value="cse-3" selected>Semester 3 (Computing Core - 21 Cr)</option>
-            <option value="cse-4">Semester 4 (Systems & OS - 21 Cr)</option>
-            <option value="cse-5">Semester 5 (AI Spine & Tracks - 20 Cr)</option>
-            <option value="cse-6">Semester 6 (Security & Tracks - 21 Cr)</option>
-            <option value="cse-7">Semester 7 (Capstone Phase I - 16 Cr)</option>
-            <option value="cse-8">Semester 8 (Practice School - 12 Cr)</option>
-            <option value="ai_ds-3">AI & Data Science (Sem 3 - 21 Cr)</option>
-            <option value="ai_ds-4">AI & Data Science (Sem 4 - 21 Cr)</option>
-            <option value="custom">Custom Semester (Manual Setup)</option>
+
+        <div class="field-group">
+          <label class="field-label" for="selectProgramSemester">BMU Curriculum &amp; Semester</label>
+          <select id="selectProgramSemester" class="field-select">
+            <option value="cse-1">B.Tech CSE · Sem 1 (Foundation — 20 Cr)</option>
+            <option value="cse-2">B.Tech CSE · Sem 2 (Foundations — 20 Cr)</option>
+            <option value="cse-3" selected>B.Tech CSE · Sem 3 (Computing Core — 21 Cr)</option>
+            <option value="cse-4">B.Tech CSE · Sem 4 (Systems &amp; Arch — 21 Cr)</option>
+            <option value="cse-5">B.Tech CSE · Sem 5 (AI Spine — 20 Cr)</option>
+            <option value="cse-6">B.Tech CSE · Sem 6 (Security &amp; Tracks — 21 Cr)</option>
+            <option value="cse-7">B.Tech CSE · Sem 7 (Capstone I — 16 Cr)</option>
+            <option value="cse-8">B.Tech CSE · Sem 8 (Practice School — 12 Cr)</option>
+            <option value="ai_ds-3">CSE AI &amp; Data Science · Sem 3 (21 Cr)</option>
+            <option value="ai_ds-4">CSE AI &amp; Data Science · Sem 4 (21 Cr)</option>
+            <option value="custom">Custom Course Setup (Manual)</option>
           </select>
         </div>
       </div>
     </section>
 
-    <!-- Main Navigation Tabs -->
-    <nav class="tabs-navigation">
-      <button class="tab-btn active" data-tab="courses" onclick="switchTab('courses')">
-        📁 01. Semester Courses & Calculator
-      </button>
-      <button class="tab-btn" data-tab="curve" onclick="switchTab('curve')">
-        📊 02. Relative Bell Curve Lab
-      </button>
-      <button class="tab-btn" data-tab="solver" onclick="switchTab('solver')">
-        🎯 03. End-Sem Target Reverse Solver
-      </button>
-      <button class="tab-btn" data-tab="advisor" onclick="switchTab('advisor')">
-        🤖 04. AI Academic Advisor & Chat
-      </button>
-    </nav>
+    <!-- Main Interactive Workspace -->
+    <main id="main-workspace">
+      <!-- Neo-Brutalist Navigation Tabs -->
+      <nav class="tabs-bar" role="tablist" aria-label="Calculator workspaces">
+        <button
+          type="button"
+          class="tab-btn active"
+          role="tab"
+          id="tabBtn-courses"
+          aria-selected="true"
+          aria-controls="tab-courses"
+          data-tab="courses"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="12 2 2 7 12 12 22 7 12 2" />
+            <polyline points="2 17 12 22 22 17" />
+            <polyline points="2 12 12 17 22 12" />
+          </svg>
+          <span>01. Courses &amp; Grades</span>
+        </button>
 
-    <!-- ========================================== -->
-    <!-- TAB 1: SEMESTER COURSES & LIVE CALCULATOR -->
-    <!-- ========================================== -->
-    <div id="tab-courses" class="tab-content active">
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">
-              📚 Current Semester Courses
-              <span class="badge-tag badge-yellow" id="currentSemCreditsBadge">21 Credits Total</span>
-            </h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
-              Adjust your Internal Marks (out of 50) and Projected End-Sem Marks (out of 50). Watch the relative grade update in real-time.
-            </p>
-          </div>
-          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-            <button class="btn btn-sm" onclick="addCustomSubject()">+ Add Subject</button>
-            <button class="btn btn-sm btn-accent" onclick="resetToCurriculumDefault()">Reset Curriculum</button>
-            <button class="btn btn-sm" onclick="fillSampleScores()">Preload High Scores</button>
-          </div>
-        </div>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tabBtn-curve"
+          aria-selected="false"
+          aria-controls="tab-curve"
+          data-tab="curve"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+          </svg>
+          <span>02. Bell Curve Lab</span>
+        </button>
 
-        <div class="table-responsive">
-          <table class="data-table" id="coursesTable">
-            <thead>
-              <tr>
-                <th style="width: 100px;">Code</th>
-                <th>Course Name</th>
-                <th style="width: 80px;">Credits</th>
-                <th style="width: 180px;">Internal Marks (/50)</th>
-                <th style="width: 220px;">End-Sem Marks (/50)</th>
-                <th style="width: 100px;">Total (/100)</th>
-                <th style="width: 110px;">Relative Grade</th>
-                <th style="width: 60px;">Action</th>
-              </tr>
-            </thead>
-            <tbody id="coursesTableBody">
-              <!-- Dynamically populated -->
-            </tbody>
-          </table>
-        </div>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tabBtn-solver"
+          aria-selected="false"
+          aria-controls="tab-solver"
+          data-tab="solver"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <circle cx="12" cy="12" r="6" />
+            <circle cx="12" cy="12" r="2" />
+          </svg>
+          <span>03. Target Reverse Solver</span>
+        </button>
 
-        <!-- Live Semester SGPA Banner -->
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 1rem; background-color: var(--surface-alt); border: 2px solid var(--border-color); border-radius: var(--radius-sm);">
-          <div>
-            <span style="font-family: var(--font-mono); font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-muted);">Simulation Status</span>
-            <div style="font-size: 1.15rem; font-weight: 800;">
-              Simulated Semester SGPA: <span id="simSemSGPADisplay" class="highlight-pink" style="font-size: 1.4rem;">9.24</span>
-              &nbsp;|&nbsp;
-              Resulting CGPA: <span id="simCGPADisplay" style="font-size: 1.4rem; color: var(--accent-mint);">8.30</span>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          id="tabBtn-advisor"
+          aria-selected="false"
+          aria-controls="tab-advisor"
+          data-tab="advisor"
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>04. Advisor &amp; Copilot</span>
+        </button>
+      </nav>
+
+      <!-- TAB 1: SEMESTER COURSES & LIVE CALCULATOR -->
+      <section
+        id="tab-courses"
+        class="tab-panel active"
+        role="tabpanel"
+        aria-labelledby="tabBtn-courses"
+      >
+        <div class="surface-panel">
+          <div class="section-header">
+            <div>
+              <div class="section-heading-row">
+                <h2 class="section-heading">Current Semester Coursework</h2>
+                <span class="meta-pill meta-yellow" id="currentSemCreditsBadge">21 credits</span>
+              </div>
+              <p class="section-subtitle">
+                Drag sliders or type exact internal and end-sem marks to preview relative grades in real time.
+              </p>
+            </div>
+
+            <div class="toolbar-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="btnAddCourse">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                </svg>
+                <span>Add Course</span>
+              </button>
+              <button type="button" class="btn btn-accent btn-sm" id="btnResetCurriculum">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                  <path d="M3 3v5h5" />
+                </svg>
+                <span>Reset Curriculum</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btnFillSample">
+                Preload High Scores
+              </button>
             </div>
           </div>
-          <div>
-            <button class="btn btn-primary" onclick="switchTab('solver')">
-              Optimize End-Sem Marks For My Target &rarr;
+
+          <div class="table-frame">
+            <table class="data-table responsive-stack-table" id="coursesTable">
+              <thead>
+                <tr>
+                  <th style="width: 96px;">Code</th>
+                  <th>Course</th>
+                  <th style="width: 72px;">Credits</th>
+                  <th style="width: 224px;">Internal Marks</th>
+                  <th style="width: 224px;">End-Sem Marks</th>
+                  <th style="width: 92px;">Total</th>
+                  <th style="width: 112px;">Grade</th>
+                  <th style="width: 56px;"><span class="sr-only">Remove</span></th>
+                </tr>
+              </thead>
+              <tbody id="coursesTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="workspace-summary-bar">
+            <div class="summary-figures">
+              <div class="summary-stat">
+                <span class="summary-stat-label">Simulated Sem SGPA</span>
+                <span class="summary-stat-value" id="simSemSGPADisplay">9.24</span>
+              </div>
+              <div class="summary-divider" aria-hidden="true"></div>
+              <div class="summary-stat">
+                <span class="summary-stat-label">Resulting CGPA</span>
+                <span class="summary-stat-value accent-text" id="simCGPADisplay">8.30</span>
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="btnGoToSolver">
+              <span>Optimize End-Sem Marks</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
             </button>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- ========================================== -->
-    <!-- TAB 2: RELATIVE BELL CURVE LAB             -->
-    <!-- ========================================== -->
-    <div id="tab-curve" class="tab-content" style="display: none;">
-      <div class="layout-two-col">
-        <!-- Main Chart Column -->
-        <div>
-          <div class="panel">
-            <div class="panel-header">
-              <div>
-                <h2 class="panel-title">
-                  📈 BMU Relative Grading Gaussian Bell Curve
-                </h2>
-                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
-                  Grades are allocated via statistical distribution N(&mu;, &sigma;) across passing students.
+      <!-- TAB 2: RELATIVE BELL CURVE LAB -->
+      <section
+        id="tab-curve"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tabBtn-curve"
+        hidden
+      >
+        <div class="two-col-layout">
+          <div class="main-col">
+            <div class="surface-panel">
+              <div class="section-header">
+                <div>
+                  <h2 class="section-heading">Relative Grading Bell Curve</h2>
+                  <p class="section-subtitle">
+                    Statistical moderation N(μ, σ) applied across passing cohorts of 30+ students.
+                  </p>
+                </div>
+                <span class="status-badge status-success" id="activeCurveModeBadge">
+                  Normal Distribution Mode
+                </span>
+              </div>
+
+              <div class="preset-group" role="group" aria-label="Exam difficulty presets">
+                <button type="button" class="btn btn-secondary btn-sm preset-btn active" data-preset="moderate">
+                  Moderate (μ 62, σ 14)
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm preset-btn" data-preset="tough">
+                  Tough Paper (μ 48, σ 13)
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm preset-btn" data-preset="easy">
+                  High-Scoring (μ 75, σ 11)
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm preset-btn" data-preset="absolute">
+                  Absolute (&lt; 30 Students)
+                </button>
+              </div>
+
+              <div class="canvas-frame">
+                <canvas id="bellCurveCanvas" width="800" height="340" aria-label="Gaussian grade distribution chart"></canvas>
+              </div>
+
+              <div class="curve-legend" aria-label="Grade band legend">
+                <div class="legend-item"><span class="legend-swatch swatch-aplus"></span><span><strong>A+ (10)</strong> ≥ μ + 1.5σ</span></div>
+                <div class="legend-item"><span class="legend-swatch swatch-a"></span><span><strong>A (9)</strong> μ + 1.0σ</span></div>
+                <div class="legend-item"><span class="legend-swatch swatch-bplus"></span><span><strong>B+ (8)</strong> μ + 0.5σ</span></div>
+                <div class="legend-item"><span class="legend-swatch swatch-b"></span><span><strong>B (7)</strong> Median</span></div>
+                <div class="legend-item"><span class="legend-swatch swatch-cplus"></span><span><strong>C+ (6)</strong></span></div>
+                <div class="legend-item"><span class="legend-swatch swatch-c"></span><span><strong>C (5)</strong></span></div>
+                <div class="legend-item"><span class="legend-swatch swatch-d"></span><span><strong>D (4)</strong> Pass</span></div>
+                <div class="legend-item"><span class="legend-swatch swatch-f"></span><span><strong>F (0)</strong> Fail</span></div>
+              </div>
+
+              <!-- Section Cohort Marks Modeler -->
+              <div class="subsection divider-top">
+                <h3 class="subsection-heading">Section Cohort Marks Modeler</h3>
+                <p class="section-subtitle">
+                  Paste classmate total marks (out of 100) separated by commas or spaces to compute actual mean and standard deviation.
                 </p>
+
+                <div class="field-group" style="margin-top: var(--space-3);">
+                  <label class="field-label" for="cohortRawInput">Batch Scores (0–100)</label>
+                  <textarea
+                    id="cohortRawInput"
+                    class="field-textarea"
+                    rows="3"
+                    placeholder="e.g. 78, 64, 55, 91, 82, 49, 73, 60, 58, 88, 70, 62, 45, 80"
+                  ></textarea>
+                </div>
+
+                <div class="toolbar-actions" style="margin-top: var(--space-3);">
+                  <button type="button" class="btn btn-primary btn-sm" id="btnProcessCohort">
+                    Compute Cohort μ &amp; σ
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnSimulateCohort">
+                    Simulate 60-Student Section
+                  </button>
+                </div>
+
+                <div id="cohortResultBanner" class="inline-feedback" style="display: none;" role="status"></div>
               </div>
-              <div class="badge-tag badge-mint" id="activeCurveModeBadge">
-                Normal Distribution Mode
-              </div>
-            </div>
-
-            <!-- Exam Difficulty Preset Buttons -->
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.25rem;">
-              <button class="btn btn-sm btn-accent preset-btn active" data-preset="moderate" onclick="setRelativePreset('moderate')">
-                Moderate Exam (&mu;: 62, &sigma;: 14)
-              </button>
-              <button class="btn btn-sm preset-btn" data-preset="tough" onclick="setRelativePreset('tough')">
-                Tough Exam (&mu;: 48, &sigma;: 13)
-              </button>
-              <button class="btn btn-sm preset-btn" data-preset="easy" onclick="setRelativePreset('easy')">
-                High-Scoring (&mu;: 75, &sigma;: 11)
-              </button>
-              <button class="btn btn-sm preset-btn" data-preset="absolute" onclick="setRelativePreset('absolute')">
-                Absolute Scale (&lt; 30 Students)
-              </button>
-            </div>
-
-            <!-- Canvas Container -->
-            <div class="canvas-wrapper">
-              <canvas id="bellCurveCanvas" width="800" height="340"></canvas>
-            </div>
-
-            <!-- Curve Legend -->
-            <div class="curve-legend">
-              <div class="legend-item"><span class="legend-color-box" style="background:#00e599;"></span> <strong>A+ (10)</strong>: &ge; &mu; + 1.5&sigma;</div>
-              <div class="legend-item"><span class="legend-color-box" style="background:#38bdf8;"></span> <strong>A (9)</strong>: &mu; + 1.0&sigma;</div>
-              <div class="legend-item"><span class="legend-color-box" style="background:#818cf8;"></span> <strong>B+ (8)</strong>: &mu; + 0.5&sigma;</div>
-              <div class="legend-item"><span class="legend-color-box" style="background:#ffe600;"></span> <strong>B (7)</strong>: Class Median</div>
-              <div class="legend-item"><span class="legend-color-box" style="background:#fb923c;"></span> <strong>C+ (6)</strong></div>
-              <div class="legend-item"><span class="legend-color-box" style="background:#f87171;"></span> <strong>C (5)</strong></div>
-              <div class="legend-item"><span class="legend-color-box" style="background:#cbd5e1;"></span> <strong>D (4)</strong>: Pass Min</div>
-              <div class="legend-item"><span class="legend-color-box" style="background:#0a0a0a;"></span> <strong>F (0)</strong>: Fail</div>
             </div>
           </div>
 
-          <!-- Section Cohort Batch Marks Simulator -->
-          <div class="panel">
-            <h3 class="panel-title" style="margin-bottom: 0.75rem;">
-              👥 Real Section Cohort Marks Modeler
-            </h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">
-              Have actual scores from your classmates or quiz averages? Paste them comma-separated below to calculate your section's actual Mean, Standard Deviation, and cutoffs!
-            </p>
-            <div style="margin-bottom: 0.75rem;">
-              <textarea id="cohortRawInput" class="input-field" rows="3" style="font-family: var(--font-mono); font-size: 0.8rem;" placeholder="e.g. 78, 64, 55, 91, 82, 49, 73, 60, 58, 88, 70, 62, 45, 80..."></textarea>
+          <aside class="side-col" aria-label="Statistical parameters and cutoffs">
+            <div class="surface-panel">
+              <h3 class="subsection-heading" style="margin-bottom: var(--space-4);">Statistical Parameters</h3>
+
+              <div id="absoluteScaleNotice" class="inline-feedback info" style="display: none; margin-bottom: var(--space-4);">
+                Absolute scale active for sections with fewer than 30 students. Mean and standard deviation sliders are locked.
+              </div>
+
+              <div class="field-group" style="margin-bottom: var(--space-4);">
+                <label class="field-label" for="curveMeanInput">Class Mean (μ)</label>
+                <div class="slider-pair">
+                  <input type="range" id="curveMeanRange" class="range-slider" min="30" max="90" value="62" aria-label="Class Mean slider" />
+                  <input type="number" id="curveMeanInput" class="field-input number-compact" min="30" max="95" value="62" />
+                </div>
+              </div>
+
+              <div class="field-group" style="margin-bottom: var(--space-5);">
+                <label class="field-label" for="curveSDInput">Standard Deviation (σ)</label>
+                <div class="slider-pair">
+                  <input type="range" id="curveSDRange" class="range-slider" min="5" max="25" value="14" aria-label="Standard Deviation slider" />
+                  <input type="number" id="curveSDInput" class="field-input number-compact" min="4" max="30" value="14" />
+                </div>
+              </div>
+
+              <div class="inspector-box">
+                <label class="field-label" for="inspectCourseSelect">Inspect Course Score</label>
+                <select id="inspectCourseSelect" class="field-select"></select>
+                <div id="inspectedScoreDetails" class="inspector-readout"></div>
+              </div>
+
+              <div class="subsection divider-top" style="margin-top: var(--space-5); padding-top: var(--space-4);">
+                <h4 class="field-label" style="margin-bottom: var(--space-2);">Calculated Cutoff Ranges</h4>
+                <div id="cutoffTableContainer" class="cutoff-list">
+                  <!-- Dynamically populated -->
+                </div>
+              </div>
             </div>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <button class="btn btn-sm btn-primary" onclick="processCohortInput()">
-                Compute Cohort &mu; &amp; &sigma;
-              </button>
-              <button class="btn btn-sm" onclick="generateSimulatedCohort()">
-                🎲 Simulate 60 Student Section
-              </button>
-            </div>
-          </div>
+          </aside>
         </div>
+      </section>
 
-        <!-- Sidebar Column: Cutoff Boundaries & Stats -->
-        <div>
-          <div class="panel">
-            <h3 class="panel-title" style="margin-bottom: 1rem;">
-              📐 Statistical Parameters
-            </h3>
-
-            <div style="margin-bottom: 1rem;">
-              <label class="input-label" for="curveMeanInput">Class Mean (&mu;)</label>
-              <div class="slider-container">
-                <input type="range" id="curveMeanRange" class="custom-range" min="30" max="90" value="62" />
-                <input type="number" id="curveMeanInput" class="input-field" style="width: 75px;" value="62" />
-              </div>
+      <!-- TAB 3: END-SEM TARGET REVERSE SOLVER -->
+      <section
+        id="tab-solver"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tabBtn-solver"
+        hidden
+      >
+        <div class="surface-panel">
+          <div class="section-header">
+            <div>
+              <h2 class="section-heading">End-Sem Target Reverse Solver</h2>
+              <p class="section-subtitle">
+                Minimum end-semester score needed per course to reach your <strong id="solverTargetCGPAText">8.50</strong> CGPA target.
+              </p>
             </div>
 
-            <div style="margin-bottom: 1.25rem;">
-              <label class="input-label" for="curveSDInput">Standard Deviation (&sigma;)</label>
-              <div class="slider-container">
-                <input type="range" id="curveSDRange" class="custom-range" min="5" max="25" value="14" />
-                <input type="number" id="curveSDInput" class="input-field" style="width: 75px;" value="14" />
-              </div>
-            </div>
-
-            <div style="padding: 0.75rem; background: var(--surface-alt); border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); margin-bottom: 1.25rem;">
-              <div style="font-size: 0.75rem; font-family: var(--font-mono); text-transform: uppercase; color: var(--text-muted);">Inspect Course Score</div>
-              <select id="inspectCourseSelect" class="select-field" style="margin-top: 0.35rem;" onchange="updateCurveInspection()">
-                <!-- Populated dynamically -->
+            <div class="inline-control">
+              <label class="field-label" for="solverStrategySelect" style="margin-bottom: 0;">Strategy</label>
+              <select id="solverStrategySelect" class="field-select" style="width: auto; min-width: 230px;">
+                <option value="credit_priority" selected>Credit Priority (Focus 4-Credit)</option>
+                <option value="balanced">Balanced Effort Across Subjects</option>
+                <option value="internal_strength">Leverage Internal Strengths</option>
               </select>
-              <div id="inspectedScoreDetails" style="margin-top: 0.5rem; font-size: 0.85rem; font-weight: 700;">
-                <!-- Filled dynamically -->
-              </div>
-            </div>
-
-            <h4 style="font-size: 0.9rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem; font-family: var(--font-mono);">
-              Calculated Cutoff Ranges
-            </h4>
-            <div id="cutoffTableContainer">
-              <!-- Dynamically populated list of cutoffs -->
             </div>
           </div>
-        </div>
-      </div>
-    </div>
 
-    <!-- ========================================== -->
-    <!-- TAB 3: END-SEM TARGET REVERSE SOLVER      -->
-    <!-- ========================================== -->
-    <div id="tab-solver" class="tab-content" style="display: none;">
-      <div class="panel">
-        <div class="panel-header">
-          <div>
-            <h2 class="panel-title">
-              🎯 End-Sem Marks Reverse Solver
-            </h2>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem;">
-              Calculates the exact minimum marks you must score in each End-Sem exam out of 50 to hit your target CGPA of <strong id="solverTargetCGPAText">8.50</strong>.
-            </p>
-          </div>
-          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-            <label class="input-label" style="margin-bottom: 0;">Optimization Strategy:</label>
-            <select id="solverStrategySelect" class="select-field" style="width: 220px;" onchange="recalculateSolver()">
-              <option value="credit_priority" selected>Credit Priority (Focus 4-Cr)</option>
-              <option value="balanced">Balanced Effort</option>
-              <option value="internal_strength">Internal Strength Optimized</option>
-            </select>
-          </div>
-        </div>
-
-        <!-- Strategy Feasibility Alert Box -->
-        <div id="solverAlertBox" style="margin-bottom: 1.5rem; padding: 1.25rem; border: 2px solid var(--border-color); border-radius: var(--radius-sm); background: var(--surface-alt); box-shadow: var(--shadow-sm);">
-          <!-- Filled by solver -->
-        </div>
-
-        <!-- Reverse Solved Subject Table -->
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Course</th>
-                <th style="width: 80px;">Credits</th>
-                <th style="width: 140px;">Internal (/50)</th>
-                <th style="width: 110px;">Target Grade</th>
-                <th style="width: 90px;">Grade Pts</th>
-                <th style="width: 170px;">Min End-Sem Needed (/50)</th>
-                <th style="width: 130px;">Safety Buffer</th>
-                <th style="width: 110px;">Risk Level</th>
-                <th>Strategic Note</th>
-              </tr>
-            </thead>
-            <tbody id="solverTableBody">
-              <!-- Populated by solveEndSemMarks -->
-            </tbody>
-          </table>
-        </div>
-
-        <!-- Recommendations Grid -->
-        <div style="margin-top: 1.5rem; padding: 1.25rem; border: 2px solid var(--border-color); border-radius: var(--radius-sm); background: var(--surface);">
-          <h3 style="font-size: 1rem; font-weight: 800; margin-bottom: 0.75rem; text-transform: uppercase; font-family: var(--font-mono);">
-            💡 Strategic Preparation Directives for BMU End-Sem
-          </h3>
-          <ul id="solverRecommendationsList" style="padding-left: 1.25rem; font-size: 0.88rem; line-height: 1.7;">
+          <div id="solverAlertBox" class="feasibility-banner" role="status">
             <!-- Populated dynamically -->
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <!-- ========================================== -->
-    <!-- TAB 4: AI ADVISOR & CHAT COPILOT          -->
-    <!-- ========================================== -->
-    <div id="tab-advisor" class="tab-content" style="display: none;">
-      <div class="layout-two-col">
-        <!-- Guided One-at-a-Time Planner Box (Matches Screenshot) -->
-        <div>
-          <div class="wizard-box">
-            <div class="wizard-steps-indicator" id="wizardIndicators">
-              <div class="step-dot active" data-step="1"></div>
-              <div class="step-dot" data-step="2"></div>
-              <div class="step-dot" data-step="3"></div>
-              <div class="step-dot" data-step="4"></div>
-              <div class="step-dot" data-step="5"></div>
-            </div>
-
-            <div id="wizardStepContent">
-              <!-- Dynamic step content rendered by JS -->
-            </div>
           </div>
 
-          <!-- Deep Academic Analysis Output -->
-          <div class="panel" id="aiAnalysisResultsPanel">
-            <h3 class="panel-title" style="margin-bottom: 1rem;">
-              🧠 Executive GPA Analysis &amp; Vulnerability Matrix
-            </h3>
-            <div id="aiSummaryBox" style="font-size: 0.92rem; line-height: 1.6; margin-bottom: 1rem;">
-              Run the End-Sem Planner to generate your complete executive briefing.
-            </div>
+          <div class="table-frame">
+            <table class="data-table responsive-stack-table" id="solverTable">
+              <thead>
+                <tr>
+                  <th>Course</th>
+                  <th style="width: 72px;">Credits</th>
+                  <th style="width: 96px;">Internal</th>
+                  <th style="width: 108px;">Target Grade</th>
+                  <th style="width: 120px;">Min End-Sem</th>
+                  <th style="width: 108px;">Buffer</th>
+                  <th style="width: 112px;">Risk</th>
+                  <th>Strategic Note</th>
+                </tr>
+              </thead>
+              <tbody id="solverTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="directives-box">
+            <h3 class="subsection-heading" style="margin-bottom: var(--space-3);">Strategic Preparation Directives</h3>
+            <ul id="solverRecommendationsList" class="directives-list">
+              <!-- Populated dynamically -->
+            </ul>
           </div>
         </div>
+      </section>
 
-        <!-- Conversational Chatbot Sidecar -->
-        <div>
-          <div class="chat-container">
-            <div style="padding: 0.85rem 1rem; background: var(--surface); border-bottom: 2px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
-              <div style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 800; display: flex; align-items: center; gap: 0.4rem;">
-                <span class="status-dot"></span>
-                BMU ACADEMIC COPILOT
+      <!-- TAB 4: AI ADVISOR & COPILOT -->
+      <section
+        id="tab-advisor"
+        class="tab-panel"
+        role="tabpanel"
+        aria-labelledby="tabBtn-advisor"
+        hidden
+      >
+        <div class="two-col-layout">
+          <div class="main-col">
+            <div class="surface-panel wizard-card">
+              <div class="wizard-progress" id="wizardIndicators" aria-label="Planner step progress">
+                <div class="step-segment active" data-step="1"></div>
+                <div class="step-segment" data-step="2"></div>
+                <div class="step-segment" data-step="3"></div>
+                <div class="step-segment" data-step="4"></div>
+                <div class="step-segment" data-step="5"></div>
               </div>
-              <button class="btn btn-sm" onclick="configureApiKey()" title="Configure Gemini API Key (Optional)">
-                🔑 API Key
-              </button>
-            </div>
-
-            <div class="chip-container">
-              <button class="chip-btn" onclick="sendQuickPrompt('Explain how BMU relative grading works')">BMU Relative Grading?</button>
-              <button class="chip-btn" onclick="sendQuickPrompt('Which courses carry highest credit risk?')">Highest Credit Risk?</button>
-              <button class="chip-btn" onclick="sendQuickPrompt('What if the paper is tough and mean drops to 50?')">Paper is Tough?</button>
-              <button class="chip-btn" onclick="sendQuickPrompt('How do I convert my CGPA to percentage?')">CGPA to %?</button>
-            </div>
-
-            <div class="chat-messages" id="chatMessages">
-              <div class="message-bubble message-ai">
-                <strong>Hello! I am your BMU Academic Advisor.</strong><br>
-                I can help analyze your B.Tech CSE coursework, model relative grading bell curves, and calculate the exact minimum marks you need on each end-sem exam to secure your target CGPA.<br><br>
-                Ask me any question or click <strong>"⚡ Plan My End-Sem Marks"</strong> to step through your semester!
+              <div id="wizardStepContent">
+                <!-- Rendered by JS -->
               </div>
             </div>
 
-            <form class="chat-input-bar" id="chatForm" onsubmit="handleChatSubmit(event)">
-              <input type="text" id="chatInput" class="input-field" placeholder="Ask about relative grading, exam marks, or SGPA..." autocomplete="off" />
-              <button type="submit" class="btn btn-primary" style="padding: 0.6rem 1rem;">
-                Send
-              </button>
-            </form>
+            <div class="surface-panel" id="aiAnalysisResultsPanel">
+              <h3 class="subsection-heading" style="margin-bottom: var(--space-3);">Executive GPA &amp; Vulnerability Summary</h3>
+              <div id="aiSummaryBox" class="analysis-prose">
+                Configure your baseline CGPA and credits to generate a full vulnerability breakdown.
+              </div>
+            </div>
           </div>
+
+          <aside class="side-col">
+            <div class="chat-panel">
+              <div class="chat-header">
+                <div class="chat-title-group">
+                  <span class="chat-title">BMU Academic Copilot</span>
+                  <span class="chat-mode-label" id="copilotModeLabel">Local rule engine</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnConfigApiKey">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" />
+                    <path d="m21 2-9.6 9.6" />
+                    <circle cx="7.5" cy="15.5" r="5.5" />
+                  </svg>
+                  <span>API Key</span>
+                </button>
+              </div>
+
+              <div class="chip-strip" aria-label="Suggested advisor questions">
+                <button type="button" class="chip-btn" data-prompt="Explain how BMU relative grading works">Relative grading?</button>
+                <button type="button" class="chip-btn" data-prompt="Which courses carry highest credit risk?">Highest credit risk?</button>
+                <button type="button" class="chip-btn" data-prompt="What if the paper is tough and mean drops to 50?">Paper is tough?</button>
+                <button type="button" class="chip-btn" data-prompt="How do I convert my CGPA to percentage?">CGPA to %?</button>
+              </div>
+
+              <div class="chat-messages" id="chatMessages" aria-live="polite">
+                <div class="message-bubble message-ai">
+                  <strong>BMU Academic Copilot ready.</strong> Ask about B.Tech CSE course weights, relative grading thresholds, or what-if grade scenarios based on your live marks.
+                </div>
+              </div>
+
+              <form class="chat-input-bar" id="chatForm">
+                <label for="chatInput" class="sr-only">Ask the Academic Copilot</label>
+                <input
+                  type="text"
+                  id="chatInput"
+                  class="field-input"
+                  placeholder="Ask about cutoffs, credit weight, or exam targets..."
+                  autocomplete="off"
+                />
+                <button type="submit" class="btn btn-primary btn-sm">Send</button>
+              </form>
+            </div>
+          </aside>
         </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span>BMU 10-point grading system</span>
+        <span aria-hidden="true">/</span>
+        <span>Percentage = CGPA × 10</span>
+        <span aria-hidden="true">/</span>
+        <span>Statistical moderation for 30+ student sections</span>
       </div>
-    </div>
+      <div class="footer-right">
+        <span id="footerDbStatus">Workspace ready</span>
+      </div>
+    </footer>
   </div>
 
-  <!-- Interactive Modal for Guided "One-at-a-Time" Flow -->
-  <div class="modal-overlay" id="wizardModal">
-    <div class="modal-card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; border-bottom: 2px solid var(--surface-alt); padding-bottom: 0.75rem;">
-        <div style="font-family: var(--font-mono); font-weight: 800; font-size: 0.9rem; text-transform: uppercase;">
-          ⚡ BMU End-Sem Planner • Interactive Interview
-        </div>
-        <button class="btn btn-sm" onclick="closeWizardModal()">✕ Close</button>
-      </div>
+  <!-- Toast Notification -->
+  <div id="toastNotification" class="toast-banner" role="status" aria-live="polite"></div>
 
-      <div class="wizard-steps-indicator" id="modalWizardIndicators">
-        <div class="step-dot active" data-mstep="1"></div>
-        <div class="step-dot" data-mstep="2"></div>
-        <div class="step-dot" data-mstep="3"></div>
-        <div class="step-dot" data-mstep="4"></div>
-        <div class="step-dot" data-mstep="5"></div>
-      </div>
-
-      <div id="modalStepContent">
-        <!-- Rendered by JS -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification Alert -->
-  <div id="toastNotification" class="toast-banner"></div>
-
-  <!-- Student Authentication Modal (Sign In / Register) -->
-  <div class="modal-overlay" id="authModal">
-    <div class="modal-card" style="max-width: 440px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 2px solid var(--surface-alt); padding-bottom: 0.75rem;">
-        <div style="font-family: var(--font-mono); font-weight: 800; font-size: 0.95rem; text-transform: uppercase;">
-          🎓 Student Portal • MongoDB Cloud
-        </div>
-        <button class="btn btn-sm" onclick="closeAuthModal()">✕</button>
-      </div>
-
-      <!-- Auth Mode Tabs -->
-      <div style="display: flex; gap: 0.5rem; margin-bottom: 1.25rem;">
-        <button class="btn btn-sm btn-accent active" id="authTabLogin" style="flex: 1;" onclick="switchAuthTab('login')">
-          Sign In
+  <!-- MODAL: Guided 5-Step End-Sem Planner -->
+  <div class="modal-overlay" id="wizardModal" role="dialog" aria-modal="true" aria-labelledby="wizardModalTitle" hidden>
+    <div class="modal-card modal-md">
+      <div class="modal-header">
+        <h2 class="modal-title" id="wizardModalTitle">Guided End-Sem Target Setup</h2>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="wizardModal" aria-label="Close setup dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
-        <button class="btn btn-sm" id="authTabRegister" style="flex: 1;" onclick="switchAuthTab('register')">
+      </div>
+
+      <div class="wizard-progress" id="modalWizardIndicators">
+        <div class="step-segment active" data-mstep="1"></div>
+        <div class="step-segment" data-mstep="2"></div>
+        <div class="step-segment" data-mstep="3"></div>
+        <div class="step-segment" data-mstep="4"></div>
+        <div class="step-segment" data-mstep="5"></div>
+      </div>
+
+      <div id="modalStepContent"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: Student Authentication -->
+  <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="authModalTitle">Student Account</h2>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="authModal" aria-label="Close account dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="segmented-switch" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="segment-btn active" id="authTabLogin" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="segment-btn" id="authTabRegister" role="tab" aria-selected="false">Create Account</button>
+      </div>
+
+      <div id="authAlertBox" class="inline-feedback error" style="display: none; margin-bottom: var(--space-4);" role="alert"></div>
+
+      <form id="loginForm" novalidate>
+        <div class="field-group" style="margin-bottom: var(--space-4);">
+          <label class="field-label" for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" class="field-input" placeholder="student@bmu.edu.in" required autocomplete="email" />
+        </div>
+        <div class="field-group" style="margin-bottom: var(--space-5);">
+          <label class="field-label" for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" class="field-input" placeholder="Enter your password" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="loginSubmitBtn">
+          Sign In to Sync Plans
+        </button>
+      </form>
+
+      <form id="registerForm" style="display: none;" novalidate>
+        <div class="field-group" style="margin-bottom: var(--space-4);">
+          <label class="field-label" for="regName">Full Name</label>
+          <input type="text" id="regName" class="field-input" placeholder="Pratham Singh" required autocomplete="name" />
+        </div>
+        <div class="field-group" style="margin-bottom: var(--space-4);">
+          <label class="field-label" for="regEmail">Email Address</label>
+          <input type="email" id="regEmail" class="field-input" placeholder="student@bmu.edu.in" required autocomplete="email" />
+        </div>
+        <div class="field-group" style="margin-bottom: var(--space-5);">
+          <label class="field-label" for="regPassword">Password (min 6 characters)</label>
+          <input type="password" id="regPassword" class="field-input" placeholder="At least 6 characters" minlength="6" required autocomplete="new-password" />
+        </div>
+        <button type="submit" class="btn btn-mint btn-full" id="registerSubmitBtn">
           Create Account
         </button>
-      </div>
-
-      <div id="authAlertBox" style="display: none; padding: 0.65rem 0.85rem; margin-bottom: 1rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 600;"></div>
-
-      <!-- Sign In Form -->
-      <form id="loginForm" onsubmit="handleLoginSubmit(event)">
-        <div style="margin-bottom: 1rem;">
-          <label class="input-label" for="loginEmail">Email Address</label>
-          <input type="email" id="loginEmail" class="input-field" placeholder="student@example.com" required />
-        </div>
-        <div style="margin-bottom: 1.5rem;">
-          <label class="input-label" for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" class="input-field" placeholder="••••••••" required />
-        </div>
-        <button type="submit" class="btn btn-primary" style="width: 100%;">
-          Sign In to Cloud
-        </button>
-      </form>
-
-      <!-- Register Form -->
-      <form id="registerForm" style="display: none;" onsubmit="handleRegisterSubmit(event)">
-        <div style="margin-bottom: 1rem;">
-          <label class="input-label" for="regName">Full Name</label>
-          <input type="text" id="regName" class="input-field" placeholder="Pratham Singh" required />
-        </div>
-        <div style="margin-bottom: 1rem;">
-          <label class="input-label" for="regEmail">Email Address</label>
-          <input type="email" id="regEmail" class="input-field" placeholder="student@example.com" required />
-        </div>
-        <div style="margin-bottom: 1.5rem;">
-          <label class="input-label" for="regPassword">Create Password (min. 6 characters)</label>
-          <input type="password" id="regPassword" class="input-field" placeholder="At least 6 characters" minlength="6" required />
-        </div>
-        <button type="submit" class="btn btn-mint" style="width: 100%;">
-          Create Account
-        </button>
       </form>
     </div>
   </div>
 
-  <!-- Save Academic Plan Modal -->
-  <div class="modal-overlay" id="savePlanModal">
-    <div class="modal-card" style="max-width: 480px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 2px solid var(--surface-alt); padding-bottom: 0.75rem;">
-        <div style="font-family: var(--font-mono); font-weight: 800; font-size: 0.95rem; text-transform: uppercase;">
-          💾 Save Plan to MongoDB Atlas
-        </div>
-        <button class="btn btn-sm" onclick="closeSavePlanModal()">✕</button>
+  <!-- MODAL: Save / Update Academic Plan -->
+  <div class="modal-overlay" id="savePlanModal" role="dialog" aria-modal="true" aria-labelledby="savePlanModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="savePlanModalTitle">Save Academic Plan</h2>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="savePlanModal" aria-label="Close save plan dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
       </div>
 
-      <form id="savePlanForm" onsubmit="handleSavePlanSubmit(event)">
-        <div style="margin-bottom: 1.25rem;">
-          <label class="input-label" for="planTitleInput">Academic Plan Name</label>
-          <input type="text" id="planTitleInput" class="input-field" placeholder="e.g., Semester 3 End-Sem Target (8.5 CGPA)" required />
+      <form id="savePlanForm">
+        <div class="field-group" style="margin-bottom: var(--space-4);">
+          <label class="field-label" for="planTitleInput">Plan Title</label>
+          <input type="text" id="planTitleInput" class="field-input" placeholder="e.g. Semester 3 Target (8.5 CGPA)" required />
         </div>
 
-        <div style="background: var(--surface-alt); border: 1.5px solid var(--border-color); border-radius: var(--radius-sm); padding: 0.85rem; margin-bottom: 1.5rem; font-size: 0.82rem; font-family: var(--font-mono); line-height: 1.6;">
-          <div>• <strong>Current CGPA:</strong> <span id="saveModalCurrentCGPA">7.82</span> (<span id="saveModalCredits">42</span> Credits)</div>
-          <div>• <strong>Target CGPA:</strong> <span id="saveModalTargetCGPA">8.50</span></div>
-          <div>• <strong>Semester:</strong> <span id="saveModalSemester">3</span> (<span id="saveModalCourseCount">6</span> Courses)</div>
-          <div>• <strong>Grading Preset:</strong> <span id="saveModalPreset">Moderate</span> (&mu;=<span id="saveModalMean">62</span>, &sigma;=<span id="saveModalSD">14</span>)</div>
-        </div>
+        <dl class="spec-list">
+          <div class="spec-row">
+            <dt>Current CGPA</dt>
+            <dd><span id="saveModalCurrentCGPA">7.82</span> (<span id="saveModalCredits">42</span> cr)</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Target CGPA</dt>
+            <dd id="saveModalTargetCGPA">8.50</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Semester &amp; Load</dt>
+            <dd>Sem <span id="saveModalSemester">3</span> (<span id="saveModalCourseCount">6</span> courses)</dd>
+          </div>
+          <div class="spec-row">
+            <dt>Curve Preset</dt>
+            <dd><span id="saveModalPreset">moderate</span> (μ=<span id="saveModalMean">62</span>, σ=<span id="saveModalSD">14</span>)</dd>
+          </div>
+        </dl>
 
-        <div style="display: flex; gap: 0.75rem; justify-content: flex-end;">
-          <button type="button" class="btn btn-sm" onclick="closeSavePlanModal()">Cancel</button>
-          <button type="submit" class="btn btn-sm btn-primary" id="saveNewPlanBtn">
-            💾 Save as New Plan
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="savePlanModal">Cancel</button>
+          <button type="button" class="btn btn-accent btn-sm" id="updateLoadedPlanBtn" style="display: none;">
+            Update Existing
           </button>
-          <button type="button" class="btn btn-sm btn-accent" id="updateLoadedPlanBtn" style="display: none;" onclick="handleUpdatePlanClick()">
-            🔄 Update Existing Plan
+          <button type="submit" class="btn btn-primary btn-sm" id="saveNewPlanBtn">
+            Save as New Plan
           </button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Saved Cloud Plans List Modal -->
-  <div class="modal-overlay" id="cloudPlansModal">
-    <div class="modal-card" style="max-width: 680px;">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; border-bottom: 2px solid var(--surface-alt); padding-bottom: 0.75rem;">
+  <!-- MODAL: Saved Cloud Plans -->
+  <div class="modal-overlay" id="cloudPlansModal" role="dialog" aria-modal="true" aria-labelledby="cloudPlansModalTitle" hidden>
+    <div class="modal-card modal-md">
+      <div class="modal-header">
         <div>
-          <div style="font-family: var(--font-mono); font-weight: 800; font-size: 0.95rem; text-transform: uppercase;">
-            📂 My Saved Academic Plans
-          </div>
-          <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.2rem;">
-            Persisted securely in MongoDB Atlas under your student account.
-          </p>
+          <h2 class="modal-title" id="cloudPlansModalTitle">Saved Academic Plans</h2>
+          <p class="section-subtitle">Persisted in MongoDB under your student account.</p>
         </div>
-        <div style="display: flex; gap: 0.5rem;">
-          <button class="btn btn-sm btn-accent" onclick="refreshUserPlans()">🔄 Refresh</button>
-          <button class="btn btn-sm" onclick="closeCloudPlansModal()">✕</button>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-accent btn-sm" id="btnRefreshPlans">Refresh</button>
+          <button type="button" class="btn btn-icon btn-sm" data-close-modal="cloudPlansModal" aria-label="Close saved plans dialog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
         </div>
       </div>
 
-      <div id="cloudPlansListContainer" style="max-height: 420px; overflow-y: auto; padding-right: 0.25rem;">
-        <!-- Dynamically rendered list of academic plans -->
+      <div class="search-bar-wrap" id="plansSearchWrapper" style="display: none;">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <label for="planSearchInput" class="sr-only">Filter saved academic plans</label>
+        <input type="search" id="planSearchInput" class="field-input search-input" placeholder="Filter saved plans by name or semester..." />
       </div>
+
+      <div id="cloudPlansListContainer" class="plans-list-scroll">
+        <!-- Dynamically rendered list -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Add Custom Course (replaces native prompt) -->
+  <div class="modal-overlay" id="addCourseModal" role="dialog" aria-modal="true" aria-labelledby="addCourseModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="addCourseModalTitle">Add Custom Course</h2>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="addCourseModal" aria-label="Close add course dialog">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="addCourseForm">
+        <div id="addCourseError" class="inline-feedback error" style="display: none; margin-bottom: var(--space-3);" role="alert"></div>
+
+        <div class="two-field-row" style="margin-bottom: var(--space-4);">
+          <div class="field-group">
+            <label class="field-label" for="customCourseCode">Course Code</label>
+            <input type="text" id="customCourseCode" class="field-input" placeholder="CSE310" maxlength="14" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customCourseCredits">Credits</label>
+            <input type="number" id="customCourseCredits" class="field-input" min="1" max="12" value="4" required />
+          </div>
+        </div>
+
+        <div class="field-group" style="margin-bottom: var(--space-4);">
+          <label class="field-label" for="customCourseName">Course Name</label>
+          <input type="text" id="customCourseName" class="field-input" placeholder="Distributed Systems" required />
+        </div>
+
+        <div class="two-field-row" style="margin-bottom: var(--space-5);">
+          <div class="field-group">
+            <label class="field-label" for="customCourseMaxInt">Max Internal</label>
+            <input type="number" id="customCourseMaxInt" class="field-input" min="10" max="100" value="50" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="customCourseMaxEnd">Max End-Sem</label>
+            <input type="number" id="customCourseMaxEnd" class="field-input" min="0" max="90" value="50" required />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" data-close-modal="addCourseModal">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm">Add to Semester</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: Configure Optional Gemini API Key (replaces native prompt) -->
+  <div class="modal-overlay" id="apiKeyModal" role="dialog" aria-modal="true" aria-labelledby="apiKeyModalTitle" hidden>
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="apiKeyModalTitle">Copilot Engine Settings</h2>
+        <button type="button" class="btn btn-icon btn-sm" data-close-modal="apiKeyModal" aria-label="Close API key settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="apiKeyForm">
+        <p class="section-subtitle" style="margin-bottom: var(--space-4);">
+          By default, Copilot runs locally using your BMU curriculum rules. Optionally paste a Google Gemini API key (stored only in your browser).
+        </p>
+
+        <div class="field-group" style="margin-bottom: var(--space-5);">
+          <label class="field-label" for="geminiKeyInput">Gemini API Key (Optional)</label>
+          <input type="password" id="geminiKeyInput" class="field-input" placeholder="AIza..." autocomplete="off" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost btn-sm" id="clearApiKeyBtn">Remove Key</button>
+          <button type="submit" class="btn btn-primary btn-sm">Save Setting</button>
+        </div>
+      </form>
     </div>
   </div>
 
   <script type="module" src="./app.js"></script>
 </body>
 </html>
-

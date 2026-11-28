@@ -52,20 +52,27 @@ export class BMUAIAdvisor {
     // Determine advice tone and action steps
     let assessmentSummary = "";
     if (reqSGPA > 10.0) {
-      assessmentSummary = `⚠️ **Goal Math Check:** Reaching a ${targetCGPA.toFixed(2)} CGPA in this semester alone is mathematically unreachable because it requires an SGPA of **${reqSGPA.toFixed(2)}** (maximum possible is 10.00). If you score straight A+ (10.0 SGPA) in every single course this term, your maximum possible CGPA will rise to **${maxPossible.toFixed(2)}**. Plan for a 2-semester progression to cross ${targetCGPA.toFixed(2)}!`;
+      assessmentSummary = `**Goal math check:** Reaching a ${targetCGPA.toFixed(2)} CGPA in this semester alone is mathematically unreachable because it requires an SGPA of **${reqSGPA.toFixed(2)}** (maximum possible is 10.00). Even with straight A+ (10.0 SGPA) across all courses this term, your highest attainable CGPA is **${maxPossible.toFixed(2)}**. Plan a two-semester progression to cross ${targetCGPA.toFixed(2)}.`;
     } else if (reqSGPA >= 9.0) {
-      assessmentSummary = `🎯 **High Ambition Target:** You need an SGPA of **${reqSGPA.toFixed(2)}** this semester. This leaves zero room for B-tier grades in your 4-credit courses. Focus on locking in minimum 40+/50 in your End-Sems for core theory courses.`;
+      assessmentSummary = `**High-ambition target:** You need an SGPA of **${reqSGPA.toFixed(2)}** this semester. This leaves minimal margin in 4-credit core subjects. Prioritize locking in 40+ out of 50 in your theory end-sem exams.`;
     } else if (reqSGPA >= 8.0) {
-      assessmentSummary = `✅ **Realistic & Highly Achievable:** You need an SGPA of **${reqSGPA.toFixed(2)}**. Consistent B+ and A grades in your core subjects will comfortably bring your cumulative CGPA up to **${targetCGPA.toFixed(2)}**.`;
+      assessmentSummary = `**Achievable target:** You need an SGPA of **${reqSGPA.toFixed(2)}**. Consistent B+ and A grades in your core subjects will bring your cumulative CGPA up to **${targetCGPA.toFixed(2)}**.`;
     } else {
-      assessmentSummary = `✨ **Comfortable Target:** You need an SGPA of **${reqSGPA.toFixed(2)}**. Maintain solid fundamentals and avoid unforced errors in submissions.`;
+      assessmentSummary = `**Comfortable target:** You need an SGPA of **${reqSGPA.toFixed(2)}**. Maintain steady internals and avoid unforced errors on high-weightage submissions.`;
     }
 
+    const highCreditWeightPct = totalSemCredits > 0
+      ? Math.round((highCreditCourses.reduce((s, c) => s + Number(c.credits || 0), 0) / totalSemCredits) * 100)
+      : 0;
+    const highCreditNames = highCreditCourses.length > 0
+      ? highCreditCourses.map(c => `\`${c.name}\` (${c.credits} cr)`).join(', ')
+      : 'your highest-credit courses';
+
     const recommendations = [
-      `**Prioritize 4-Credit Powerhouses:** Subjects like ${highCreditCourses.map(c => `\`${c.name}\` (${c.credits}cr)`).join(', ')} carry **${Math.round((highCreditCourses.reduce((s, c) => s + c.credits, 0) / totalSemCredits) * 100)}%** of your total semester weight. Getting an A+ here gives 4x the impact of a 1-credit lab.`,
-      `**Relative Grading Advantage:** Under BMU's statistical model (${RELATIVE_PRESETS[presetId]?.label || 'Moderate Exam'}), if the cohort finds the end-sem tough, the class mean ($\mu$) will drop, lowering the raw marks required for Grade A and B+. Keep answering all high-weightage questions even if challenging.`,
-      `**Watch Out for \`${highestRiskSubject ? highestRiskSubject.name : 'Struggling Subject'}\`:** With current internals of ${highestRiskSubject ? highestRiskSubject.internal : 0}/50, you need at least **${highestRiskSubject ? highestRiskSubject.requiredEndSem : 35}/50** in End-Sem to secure your target ${highestRiskSubject ? highestRiskSubject.targetGrade : 'B+'}. Make this your revision priority.`,
-      `**Safety Buffer:** Aim for +4 marks above the calculated minimum cutoff in each end-sem exam to safeguard against statistical clustering at the grade boundaries.`
+      `**Prioritize 4-credit courses:** ${highCreditNames} carry **${highCreditWeightPct}%** of your semester credit weight. Securing an A+ here has four times the impact of a 1-credit lab.`,
+      `**Relative grading buffer:** Under BMU's statistical moderation (${RELATIVE_PRESETS[presetId]?.label || 'Moderate Exam'}), if the paper proves difficult for the batch, the class mean (μ) drops and lowers the raw cutoff for A and B+ grades.`,
+      `**Focus on \`${highestRiskSubject ? highestRiskSubject.name : 'highest-risk subject'}\`:** With internals of ${highestRiskSubject ? highestRiskSubject.internal : 0}/${highestRiskSubject ? highestRiskSubject.maxInternal : 50}, you need at least **${highestRiskSubject ? highestRiskSubject.requiredEndSem : 35}/${highestRiskSubject ? highestRiskSubject.maxEndSem : 50}** in End-Sem to reach **${highestRiskSubject ? highestRiskSubject.targetGrade : 'B+'}**.`,
+      `**Safety margin:** Aim for 3 to 4 marks above the calculated cutoff in each exam to protect against score clustering near grade boundaries.`
     ];
 
     return {
@@ -115,54 +122,55 @@ export class BMUAIAdvisor {
     });
 
     if (p.includes("relative") || p.includes("grading") || p.includes("bell") || p.includes("curve")) {
-      return `### How BMU's Relative Grading System Works:
-1. **Statistical Normalization:** BMU uses a normal Gaussian distribution ($\mu, \sigma$) for courses with 30+ students.
-2. **Class Mean ($\mu$) Anchor:** The class average score anchors the **Grade B** (7 Grade Points) / **B+** boundary.
-3. **Cutoffs Formula:**
-   - **A+ (10 pts):** Total marks $\\ge \\mu + 1.5\\sigma$ (Top 5-10% cohort)
-   - **A (9 pts):** Between $\\mu + 1.0\\sigma$ and $\\mu + 1.5\\sigma$
-   - **B+ (8 pts):** Between $\\mu + 0.5\\sigma$ and $\\mu + 1.0\\sigma$
-   - **B (7 pts):** Around the class median
-   - **D (4 pts):** Minimum passing grade ($\ge 35$ or $\mu - 2.0\sigma$)
-4. **Key Advantage:** If an exam is notoriously tough (e.g. Mean drops to 48), scoring 68/100 can easily yield an **A** or **A+**, whereas in absolute grading it would only be a B!`;
+      return `### How BMU's Relative Grading System Works
+1. **Statistical Normalization:** BMU applies a normal Gaussian distribution (μ, σ) for cohorts with 30 or more students.
+2. **Class Mean (μ) Anchor:** The batch average anchors the **Grade B** (7 points) to **B+** boundary.
+3. **Standard Cutoff Tiers:**
+   - **A+ (10 pts):** Total marks ≥ μ + 1.5σ (roughly top 5–10% of the section)
+   - **A (9 pts):** Total marks between μ + 1.0σ and μ + 1.5σ
+   - **B+ (8 pts):** Total marks between μ + 0.5σ and μ + 1.0σ
+   - **B (7 pts):** Centered around the class median (μ − 0.2σ to μ + 0.5σ)
+   - **D (4 pts):** Minimum passing threshold (≥ 35 total marks or μ − 2.0σ)
+4. **Why Difficulty Shifts Help:** If an exam is unusually hard (for example, mean drops to 48), scoring 68/100 can earn an **A** or **A+**, whereas on an absolute scale that same 68 would fall to a B.`;
     }
 
     if (p.includes("plan") || p.includes("end-sem") || p.includes("marks needed") || p.includes("target")) {
-      return `### 🎯 Your End-Sem Target Breakdown:
+      const highCreditList = courses.filter(c => c.credits >= 4).map(c => c.name).slice(0, 3).join(', ') || 'your 4-credit core subjects';
+      return `### Your End-Sem Target Breakdown
 - **Current CGPA:** ${currentCGPA} (${completedCredits} Credits)
 - **Target CGPA:** ${targetCGPA}
 - **Required Semester SGPA:** **${reqResult.requiredSGPA.toFixed(2)}**
 - **Feasibility:** ${reqResult.statusMessage}
 
-#### 📋 Minimum End-Sem Targets (Assuming 50 Internal + 50 End-Sem):
-${solverResult.subjectPlans.map(s => `- **${s.name}** (${s.credits} cr): Need **${s.requiredEndSem}/50** in End-Sem ➔ Target **Grade ${s.targetGrade}** (${s.targetGP} pts)`).join('\n')}
+#### Minimum End-Sem Targets
+${solverResult.subjectPlans.map(s => `- **${s.name}** (${s.credits} cr): Need **${s.requiredEndSem}/${s.maxEndSem}** in End-Sem for **Grade ${s.targetGrade}** (${s.targetGP} pts)`).join('\n')}
 
-💡 **Strategy Tip:** Put 60% of your prep time into your 4-credit courses (${courses.filter(c => c.credits >= 4).map(c => c.name).slice(0, 3).join(', ')}).`;
+**Preparation priority:** Allocate roughly 60% of your revision hours to your highest-credit courses (${highCreditList}).`;
     }
 
     if (p.includes("what if") || p.includes("if i get") || p.includes("risk") || p.includes("fail")) {
-      return `### 🔍 Sensitivity & What-If Analysis:
-- **Credit Weight Sensitivity:** Every 1 grade point drop in a **4-credit course** (e.g. A to B+) reduces your semester SGPA by **${(4 / totalSemCredits).toFixed(2)}** points.
-- **In a 2-credit course**, a 1 grade point drop only impacts your SGPA by **${(2 / totalSemCredits).toFixed(2)}** points.
-- **Backlog Guard:** At BMU, a total score below minimum threshold (< 35 or < Mean - 2.0σ) results in an **F (Repeat)** grade (0 points), severely dragging down both SGPA and CGPA. Ensure you never leave any end-sem questions blank!`;
+      return `### Credit Sensitivity & Risk Analysis
+- **4-Credit Course Impact:** Dropping 1 grade point in a 4-credit subject (such as A to B+) lowers your semester SGPA by **${(4 / totalSemCredits).toFixed(2)}** points.
+- **2-Credit Course Impact:** Dropping 1 grade point in a 2-credit subject reduces your SGPA by **${(2 / totalSemCredits).toFixed(2)}** points.
+- **Backlog Threshold Guard:** At BMU, scoring below the minimum pass boundary (total < 35 or below μ − 2.0σ) assigns an **F** grade (0 points). Prioritize clearing minimum passing marks in weaker courses first.`;
     }
 
     if (p.includes("percentage") || p.includes("convert") || p.includes("formula")) {
       const pct = (targetCGPA * 10).toFixed(1);
-      return `### 📐 BMU Official Formula & Percentage Conversion:
-- **SGPA Formula:** $\\text{SGPA} = \\frac{\\sum (\\text{Credits}_i \\times \\text{GradePoints}_i)}{\\sum \\text{Credits}_i}$
-- **CGPA Formula:** $\\text{CGPA} = \\frac{\\sum (\\text{All Credits} \\times \\text{Earned Points})}{\\sum \\text{All Credits}}$
-- **CGPA to Percentage Conversion:** $\\text{Percentage} = \\text{CGPA} \\times 10$
-  - Target CGPA **${targetCGPA}** equates to **${pct}%** equivalence under BMU academic regulations.`;
+      return `### BMU Official GPA & Percentage Formulas
+- **SGPA:** \`Sum(Course Credits × Grade Points) ÷ Total Semester Credits\`
+- **CGPA:** \`Sum(All Earned Credits × Grade Points) ÷ Total Cumulative Credits\`
+- **Percentage Equivalence:** \`Percentage = CGPA × 10\`
+  - Your target CGPA of **${targetCGPA}** equals **${pct}%** under BMU academic regulations.`;
     }
 
     // Default response
-    return `### 💡 BMU Academic Advisor Guidance:
-To reach your target CGPA of **${targetCGPA}** from your current **${currentCGPA}** across **${completedCredits}** credits:
-1. You need an SGPA of **${reqResult.requiredSGPA.toFixed(2)}** in this semester's **${totalSemCredits}** credits.
+    return `### BMU Academic Advisor Guidance
+To reach a target CGPA of **${targetCGPA}** from **${currentCGPA}** across **${completedCredits}** completed credits:
+1. You need an SGPA of **${reqResult.requiredSGPA.toFixed(2)}** across this semester's **${totalSemCredits}** credits.
 2. ${reqResult.statusMessage}
-3. Check the **[End-Sem Planner]** tab to view the exact marks required out of 50 for each subject based on your current internal scores!
-4. Feel free to ask: *"What if the exam mean drops to 50?"*, *"Which subject is highest priority?"*, or *"Explain relative grading bell curve."*`;
+3. Open the **End-Sem Target Solver** tab to see exact marks required per course based on your current internals.
+4. Try asking: *"What if the exam mean drops to 50?"*, *"Which subjects carry the highest credit risk?"*, or *"Explain BMU relative grading."*`;
   }
 
   // Call official Gemini API if key is supplied
